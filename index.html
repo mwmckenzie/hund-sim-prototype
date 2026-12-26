@@ -1,127 +1,108 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Dog Sim Prototype</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Dog Sim Prototype</div>
-      </div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hund: a small dog sim prototype</title>
+<meta name="description" content="A Shiba in a half-furnished house. Right-click and it trots over, once it has finished barking, digging or yawning. A Unity prototype in your browser.">
+<meta name="theme-color" content="#5a67a8">
+<link rel="canonical" href="https://mwmckenzie.github.io/hund-sim-prototype/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hund: a small dog sim prototype">
+<meta property="og:description" content="A Shiba in a half-furnished house. Right-click and it trots over, once it has finished barking, digging or yawning.">
+<meta property="og:url" content="https://mwmckenzie.github.io/hund-sim-prototype/">
+<meta property="og:image" content="https://mwmckenzie.github.io/hund-sim-prototype/docs/hund.png">
+<meta property="og:image:alt" content="A low-poly Shiba in a living room with blue walls, a green floor and an orange couch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="TemplateData/favicon.ico">
+<link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page/page.css">
+</head>
+<body>
+<header id="stage" class="stage">
+  <div id="view" class="view">
+    <canvas id="unity-canvas" tabindex="0" role="application" aria-label="A dog in a house, seen from above. W, A, S and D move the camera, plus and minus zoom, C calls the dog."></canvas>
+    <div id="loading" class="loading">
+      <p class="loading-title">Hund</p>
+      <p class="loading-sub">A small dog sim prototype</p>
+      <div id="track" class="loading-track" role="progressbar" aria-label="Loading the dog" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+      <p id="status" role="status">Waking the dog…</p>
+      <button id="start" class="chip" type="button" hidden>Wake the dog (35 MB)</button>
     </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
+    <p id="hint" class="hint" hidden></p>
+    <button id="full" class="chip full" type="button" hidden>Full screen</button>
+    <a id="down" class="chip down" href="#how">How it works <span aria-hidden="true">↓</span></a>
+    <div id="pad" class="pad" role="group" aria-label="Controls" hidden>
+      <button id="call" type="button" class="chip call">Call the dog</button>
+      <button type="button" class="chip zoom" data-zoom="-1" aria-label="Zoom in">+</button>
+      <button type="button" class="chip zoom" data-zoom="1" aria-label="Zoom out">−</button>
+    </div>
+  </div>
+</header>
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+<main>
+<section id="how" class="mint">
+  <div class="wrap">
+    <h1>A house, a couch and a dog with its own plans</h1>
+    <p class="lead">Show the dog a spot and it trots over, around the walls and through the doors. But if it’s busy barking, digging or yawning, it finishes that first.</p>
+    <div class="table">
+    <table>
+      <thead><tr><th></th><th scope="col">Mouse</th><th scope="col">Keyboard</th><th scope="col">Touch</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Send the dog</th><td>Right-click a spot</td><td><kbd>C</kbd> calls it to the middle</td><td>Tap a spot</td></tr>
+        <tr><th scope="row">Move the camera</th><td>Drag, or left-click a spot</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Drag</td></tr>
+        <tr><th scope="row">Zoom</th><td>Click the house once, then scroll</td><td><kbd>+</kbd> <kbd>−</kbd></td><td>Pinch</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Press <kbd>Esc</kbd> to let the wheel scroll the page again. The keys work after you click the house.</p>
+  </div>
+</section>
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/DogSimPrototype_Web_20241020.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/DogSimPrototype_Web_20241020.data.unityweb",
-        frameworkUrl: buildUrl + "/DogSimPrototype_Web_20241020.framework.js.unityweb",
-        codeUrl: buildUrl + "/DogSimPrototype_Web_20241020.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "KenzLabs",
-        productName: "Dog Sim Prototype",
-        productVersion: "0.1.0",
-        showBanner: unityShowBanner,
-      };
+<section class="wall">
+  <div class="wrap head">
+    <div>
+      <h2>Inside the dog’s head</h2>
+      <p>The dog knows 13 tricks. When it stands around, it picks one at random. Then it rests for 2 to 10 seconds before the next.</p>
+      <p>Call it in the middle of a trick and nothing seems to happen. It heard you, but the trick comes first. Try it: these are the dog’s rules and the real length of each trick.</p>
+      <button id="demo-call" type="button" class="big">Call</button>
+    </div>
+    <div class="mind">
+      <p class="now"><i id="now-dot"></i><b id="now"></b></p>
+      <p id="why"></p>
+      <canvas id="strip" role="img" aria-label="The last 40 seconds: rests, tricks and walks"></canvas>
+      <ul class="legend"><li><i class="rest"></i>Resting</li><li><i class="trick"></i>Trick</li><li><i class="walk"></i>Walking</li></ul>
+      <ul id="tricks" class="tricks"></ul>
+    </div>
+  </div>
+</section>
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+<section class="mint">
+  <div class="wrap">
+    <h2>How it gets around</h2>
+    <div class="three">
+      <div><h3>A map of the floor</h3><p>Unity marks where a dog can walk. When you pick a spot, it plans a path around the walls and the furniture.</p></div>
+      <div><h3>The legs do the moving</h3><p>The walking animation carries the dog forward, not a slider that pushes it along. So its paws don’t slide over the floor.</p></div>
+      <div><h3>It slows down to turn</h3><p>The further it has to turn, the slower it goes. It also turns its head toward the way it wants to go.</p></div>
+    </div>
+    <h2 class="next">What was meant to come next</h2>
+    <p class="lead">This is a prototype from October 2024. The code already has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. A clock was meant to run the dog’s day at 60 times the normal speed. In this version it stands still, on January 1, 1601.</p>
+  </div>
+</section>
+</main>
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
-      }
-
-      document.querySelector("#unity-loading-bar").style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
+<footer class="deep">
+  <div class="wrap">
+    <h2>Related projects</h2>
+    <ul class="links">
+      <li><a href="https://mwmckenzie.github.io/markov-chain-sim-explorer-v3/">Markov Chain Sim Explorer</a><p>Chance decides here too, for 100,000 people in an epidemic.</p></li>
+      <li><a href="https://mwmckenzie.github.io/markov-metro-prototype/">Markov Metro</a><p>An epidemic you can run, drawn as a subway map.</p></li>
+      <li><a href="https://mwmckenzie.github.io/hexagonal-waves/">Hexagonal Waves</a><p>A globe of hexagons that shows the real waves at sea.</p></li>
+    </ul>
+    <p class="end">Created by Matthew McKenzie, 2024. Made with Unity. The dog, house and furniture are from the POLYGON packs by <a href="https://syntystore.com/">Synty Studios</a>. <a href="https://github.com/mwmckenzie/hund-sim-prototype">This page on GitHub</a></p>
+  </div>
+</footer>
+<script src="page/app.js"></script>
+<script src="page/mind.js"></script>
+</body>
 </html>
