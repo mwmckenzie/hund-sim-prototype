@@ -18,7 +18,6 @@ kbd{display:inline-block;min-width:28px;text-align:center;font:inherit;font-size
 #unity-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #unity-canvas:focus-visible:not(.pointed){outline:3px solid var(--dog);outline-offset:-3px}
 .stage:fullscreen,.stage:fullscreen .view{width:100%;height:100%}
-.ring{position:absolute;left:-17px;top:-14px;width:34px;height:28px;border:3px solid #f2a02c;border-radius:50%;pointer-events:none}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--deep);color:#fff;font:500 17px/1 Fredoka,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
 .chip:hover{background:#fff;color:var(--deep)}
 .full{position:absolute;top:18px;right:18px}

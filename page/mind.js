@@ -14,7 +14,7 @@
     time += dt;
     if (trick >= 0) {
       trickLeft -= dt;
-      if (trickLeft <= 0) { trick = -1; rest = 2 + Math.random() * 8; }
+      if (trickLeft <= 0) { trick = -1; rest = 5 + Math.random() * 5; }
     } else {
       rest -= dt; // goes on during a walk
       if (called) { called = false; walk = WALK; }

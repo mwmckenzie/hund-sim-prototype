@@ -2,7 +2,7 @@
 
 A small dog sim prototype: a Shiba in a half-furnished house. Show it a spot and it trots over, around the walls and through the doors. But if it's busy barking, digging or yawning, it finishes that first.
 
-**[Meet the dog](https://mwmckenzie.github.io/hund-sim-prototype/)** (runs in your browser, about 35 MB to load)
+**[Meet the dog](https://mwmckenzie.github.io/hund-sim-prototype/)** (runs in your browser, about 39 MB to load)
 
 ![A low-poly Shiba in a living room with blue walls, a green floor and an orange couch](docs/hund.png)
 
@@ -18,23 +18,29 @@ In full screen, the wheel zooms without **Ctrl** and the arrow keys move the cam
 
 ## What the dog does
 
-- It knows 13 tricks, from barking to shaking a toy. When it stands around, it picks one at random, then rests for 2 to 10 seconds.
+- It knows 13 tricks, from barking to shaking a toy. When it stands around, it picks one at random, then rests for 5 to 10 seconds.
 - A call waits until the trick is over. The page has a small model of these rules to play with.
 - It plans its path around walls and furniture with Unity's navigation.
 - The walking animation moves the dog (root motion), so its paws don't slide. It slows down for sharp turns and looks where it wants to go.
 
 ## What was meant to come next
 
-The code has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. A clock was meant to run the dog's day at 60 times the normal speed. In this version it stands still.
+The code has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. The clock in the corner already runs the dog's day at 60 times the normal speed.
 
 ## About this repository
 
 A prototype from October 2024, made with Unity 6. This repository holds the web version, not the Unity project. The app is in `Build/`; the page around it is `index.html` and `page/`, plain HTML, CSS and JavaScript.
 
-The controls were fixed for the browser in 2026:
+The controls were reworked for the browser in 2026, in the Unity project itself: dragging, W A S D, touch and an even zoom. `page/app.js` starts the app and connects it to the page: it keeps Unity from taking the mouse, wheel and keys of the whole page, and calls these methods of the app.
 
-- **Zoom:** in a browser, Unity reports one notch of the wheel as 120, in the editor as 1. So one notch zoomed all the way in or out. The zoom step in `Build/DogSimPrototype_Web_20241020.data.unityweb` is now 120 times smaller (`ComposerZoomController._zoomStepSpeed`, from -2 to -1/60). **A new build from Unity needs the same change.**
-- **Everything else:** `page/app.js` turns drags, keys, taps and pinches into the three things the app understands: right click, held left button and wheel.
+| Object | Method | |
+| --- | --- | --- |
+| `Raycaster` | `CallToCenter()` | calls the dog to the middle of the view |
+| `Raycaster` | `GlideTo("x,z")` | moves the camera to a spot on the ground |
+| `Raycaster` | `SetPointerInside(0 or 1)` | hides or shows the orange ring |
+| `ComposerZoom` | `Zoom(notches)` | above 0 zooms in, below 0 zooms out |
+
+For a new version, use **Tools > Build for the web** in the Unity project and copy the files from `Builds/DogSimPrototype_Web/Build` into `Build/`.
 
 To run it on your own computer:
 

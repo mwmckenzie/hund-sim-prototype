@@ -16,27 +16,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="TemplateData/favicon.ico">
 <link rel="preload" href="page/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page/page.css">
+<link rel="stylesheet" href="page/page.css?v=2">
 </head>
 <body>
 <header id="stage" class="stage">
   <div id="view" class="view">
     <canvas id="unity-canvas" tabindex="0" role="application" aria-label="A dog in a house, seen from above. W, A, S and D move the camera, plus and minus zoom, C calls the dog."></canvas>
-    <i id="ring" class="ring" hidden></i>
     <div id="loading" class="loading">
       <p class="loading-title">Hund</p>
       <p class="loading-sub">A small dog sim prototype</p>
       <div id="track" class="loading-track" role="progressbar" aria-label="Loading the dog" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
       <p id="status" role="status">Waking the dog…</p>
-      <button id="start" class="chip" type="button" hidden>Wake the dog (35 MB)</button>
+      <button id="start" class="chip" type="button" hidden>Wake the dog (39 MB)</button>
     </div>
     <p id="hint" class="hint" hidden></p>
     <button id="full" class="chip full" type="button" hidden>Full screen</button>
     <a id="down" class="chip down" href="#how">How it works <span aria-hidden="true">↓</span></a>
     <div id="pad" class="pad" role="group" aria-label="Controls" hidden>
       <button id="call" type="button" class="chip call">Call the dog</button>
-      <button type="button" class="chip zoom" data-zoom="-1" aria-label="Zoom in">+</button>
-      <button type="button" class="chip zoom" data-zoom="1" aria-label="Zoom out">−</button>
+      <button type="button" class="chip zoom" data-zoom="1" aria-label="Zoom in">+</button>
+      <button type="button" class="chip zoom" data-zoom="-1" aria-label="Zoom out">−</button>
     </div>
   </div>
 </header>
@@ -64,7 +63,7 @@
   <div class="wrap head">
     <div>
       <h2>Inside the dog’s head</h2>
-      <p>The dog knows 13 tricks. When it stands around, it picks one at random. Then it rests for 2 to 10 seconds before the next.</p>
+      <p>The dog knows 13 tricks. When it stands around, it picks one at random. Then it rests for 5 to 10 seconds before the next.</p>
       <p>Call it in the middle of a trick and nothing seems to happen. It heard you, but the trick comes first. Try it: these are the dog’s rules and the real length of each trick.</p>
       <button id="demo-call" type="button" class="big">Call</button>
     </div>
@@ -87,7 +86,7 @@
       <div><h3>It slows down to turn</h3><p>The further it has to turn, the slower it goes. It also turns its head toward the way it wants to go.</p></div>
     </div>
     <h2 class="next">What was meant to come next</h2>
-    <p class="lead">This is a prototype from October 2024. The code already has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. A clock was meant to run the dog’s day at 60 times the normal speed. In this version it stands still, on January 1, 1601.</p>
+    <p class="lead">This is a prototype from October 2024. The code already has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. The clock in the corner already runs the dog’s day at 60 times the normal speed, so a whole day passes in 24 minutes.</p>
   </div>
 </section>
 </main>
@@ -103,7 +102,7 @@
     <p class="end">Created by Matthew McKenzie, 2024. Made with Unity. The dog, house and furniture are from the POLYGON packs by <a href="https://syntystore.com/">Synty Studios</a>. <a href="https://github.com/mwmckenzie/hund-sim-prototype">This page on GitHub</a></p>
   </div>
 </footer>
-<script src="page/app.js"></script>
-<script src="page/mind.js"></script>
+<script src="page/app.js?v=2"></script>
+<script src="page/mind.js?v=2"></script>
 </body>
 </html>
