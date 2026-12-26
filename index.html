@@ -22,6 +22,7 @@
 <header id="stage" class="stage">
   <div id="view" class="view">
     <canvas id="unity-canvas" tabindex="0" role="application" aria-label="A dog in a house, seen from above. W, A, S and D move the camera, plus and minus zoom, C calls the dog."></canvas>
+    <i id="ring" class="ring" hidden></i>
     <div id="loading" class="loading">
       <p class="loading-title">Hund</p>
       <p class="loading-sub">A small dog sim prototype</p>
@@ -50,12 +51,12 @@
       <thead><tr><th></th><th scope="col">Mouse</th><th scope="col">Keyboard</th><th scope="col">Touch</th></tr></thead>
       <tbody>
         <tr><th scope="row">Send the dog</th><td>Right-click a spot</td><td><kbd>C</kbd> calls it to the middle</td><td>Tap a spot</td></tr>
-        <tr><th scope="row">Move the camera</th><td>Drag, or left-click a spot</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Drag</td></tr>
-        <tr><th scope="row">Zoom</th><td>Click the house once, then scroll</td><td><kbd>+</kbd> <kbd>−</kbd></td><td>Pinch</td></tr>
+        <tr><th scope="row">Move the camera</th><td>Drag, or left-click a spot</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Drag</td></tr>
+        <tr><th scope="row">Zoom</th><td><kbd>Ctrl</kbd> + scroll</td><td><kbd>+</kbd> <kbd>−</kbd></td><td>Pinch</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">Press <kbd>Esc</kbd> to let the wheel scroll the page again. The keys work after you click the house.</p>
+    <p class="note">In full screen, the wheel zooms without <kbd>Ctrl</kbd> and the arrow keys move the camera too.</p>
   </div>
 </section>
 

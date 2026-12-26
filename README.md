@@ -11,10 +11,10 @@ A small dog sim prototype: a Shiba in a half-furnished house. Show it a spot and
 | | Mouse | Keyboard | Touch |
 | --- | --- | --- | --- |
 | **Send the dog** | right-click a spot | **C** calls it to the middle | tap a spot |
-| **Move the camera** | drag, or left-click a spot | **W** **A** **S** **D** or arrows | drag |
-| **Zoom** | click the house once, then scroll | **+** and **−** | pinch |
+| **Move the camera** | drag, or left-click a spot | **W** **A** **S** **D** | drag |
+| **Zoom** | **Ctrl** + scroll | **+** and **−** | pinch |
 
-The keys work after you click the house. **Esc** lets the wheel scroll the page again.
+In full screen, the wheel zooms without **Ctrl** and the arrow keys move the camera too.
 
 ## What the dog does
 

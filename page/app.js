@@ -5,9 +5,9 @@
 {
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), view = $('view'), canvas = $('unity-canvas'), full = $('full'), pad = $('pad');
-  const loading = $('loading'), track = $('track'), bar = $('bar'), status = $('status'), start = $('start'), hint = $('hint');
+  const loading = $('loading'), track = $('track'), bar = $('bar'), status = $('status'), start = $('start'), hint = $('hint'), ring = $('ring');
   const isFull = () => document.fullscreenElement === stage;
-  const inUse = () => isFull() || document.activeElement === canvas;
+  const inView = () => isFull() || view.getBoundingClientRect().bottom > innerHeight * 0.4;
   let ready = false;
 
   // ---- What the app understands ----
@@ -17,6 +17,8 @@
     canvas.dispatchEvent(new MouseEvent(type, { clientX: r.left + x, clientY: r.top + y, button, buttons, bubbles: true, cancelable: true }));
   }
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  // Point the app at the sky: there its ring is hidden.
+  const lookAway = () => mouse('mousemove', size().width / 2, -9000);
   // One turn of the wheel: 2 meters closer (-1) or further away (1).
   const zoom = (way) => {
     const r = size();
@@ -32,6 +34,7 @@
     mouse('mousedown', x, y, 2, 2);
     await wait(50);
     mouse('mouseup', x, y, 2);
+    lookAway();
     calling = false;
     say('The dog heard you. If it’s busy, it finishes its trick first.', 'called');
   }
@@ -47,6 +50,7 @@
     held = false;
     toGo = [0, 0];
     mouse('mouseup', ...spot());
+    lookAway();
   };
   const spot = () => {
     const r = size(), k = Math.min(1, (0.42 * r.width) / Math.max(1, Math.abs(toGo[0])), (0.4 * r.height) / Math.max(1, Math.abs(toGo[1])));
@@ -119,52 +123,57 @@
   canvas.addEventListener('pointercancel', lift);
   view.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  // The app gets only the events from above. Real ones would disturb a glide; hovering may pass, it moves the ring.
-  for (const type of ['mousedown', 'mouseup', 'mousemove', 'click', 'dblclick']) {
-    addEventListener(type, (e) => {
-      if (!e.isTrusted || e.target !== canvas) return;
-      if (type !== 'mousemove' || held || calling || e.buttons) e.stopImmediatePropagation();
-    }, { capture: true });
+  // The app gets only the events from above. It listens to the mouse on the whole page, so a real one, even over a
+  // button, would pull the camera there.
+  for (const type of ['mousedown', 'mouseup', 'mousemove']) {
+    addEventListener(type, (e) => { if (e.isTrusted) e.stopImmediatePropagation(); }, { capture: true });
   }
+
+  // The app hides its orange ring whenever the camera moves. So the page draws the ring, and the app's own stays away.
+  const showRing = (e) => {
+    ring.hidden = !ready || e.pointerType === 'touch' || e.type === 'pointerleave';
+    const [x, y] = at(e);
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  for (const type of ['pointerenter', 'pointermove', 'pointerdown', 'pointerleave']) canvas.addEventListener(type, showRing);
   for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
     addEventListener(type, (e) => { if (e.target === canvas) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   }
 
   // ---- Wheel ----
-  // It zooms once the app is in use (or with Ctrl, or a pinch on a touchpad), and scrolls the page otherwise.
+  // Ctrl (or a pinch on a touchpad) zooms; the wheel alone scrolls the page. In full screen the wheel alone zooms.
   let turned = 0;
   view.addEventListener('wheel', (e) => {
     if (!e.isTrusted) return;
     e.stopPropagation();
-    if (!ready || (!inUse() && !e.ctrlKey && !e.metaKey)) {
-      if (ready) say('Click the house first, then scroll to zoom.', 'wheel');
-      return;
-    }
+    if (!e.ctrlKey && !e.metaKey && !isFull()) return;
     e.preventDefault();
     // A mouse sends about 100 per notch, a touchpad many small steps.
+    if (!ready) return;
     turned += e.deltaY * [1, 33, 400][e.deltaMode] * (e.ctrlKey && Math.abs(e.deltaY) < 50 ? 6 : 1);
     for (let n = 0; Math.abs(turned) >= 60 && n < 3; n++) { zoom(Math.sign(turned)); turned -= Math.sign(turned) * 100; }
     if (Math.abs(turned) >= 60 || Math.sign(turned) !== Math.sign(e.deltaY)) turned = 0;
   }, { capture: true, passive: false });
 
   // ---- Keys ----
-  // Unity would swallow all keys of the page. The app uses none, so it gets none.
+  // Unity would swallow all keys of the page. The app uses none, so it gets none. The keys below work while the app is
+  // in view. The arrows scroll the page, except in full screen.
   for (const type of ['keydown', 'keypress', 'keyup']) {
     addEventListener(type, (e) => {
       e.stopImmediatePropagation();
       if (type === 'keyup') { keys.delete(e.code); return; }
-      if (type !== 'keydown' || !ready || !inUse() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (type !== 'keydown' || !ready || !inView() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target.closest?.('button, a') && (e.key === 'Enter' || e.key === ' ')) return;
-      if (WAYS[e.code]) { keys.add(e.code); move(0, 0); }
+      if (WAYS[e.code] && (isFull() || !e.code.startsWith('Arrow'))) { keys.add(e.code); move(0, 0); }
       else if (e.code === 'KeyC' && !e.repeat) callHere();
       else if (e.key === '+' || e.key === '=') zoom(-1);
       else if (e.key === '-' || e.key === '_') zoom(1);
-      else { if (e.key === 'Escape') canvas.blur(); return; }
+      else return;
       e.preventDefault();
     }, { capture: true });
   }
   addEventListener('blur', () => keys.clear());
-  canvas.addEventListener('blur', () => { keys.clear(); canvas.classList.remove('pointed'); });
+  canvas.addEventListener('blur', () => canvas.classList.remove('pointed'));
 
   // ---- Buttons ----
   const callHere = () => { const r = size(); call(r.width / 2, r.height / 2); };
@@ -255,6 +264,7 @@
         loading.hidden = true;
         pad.hidden = false;
         ready = true;
+        lookAway();
         setTimeout(open, 1200);
         // Rest while the app is scrolled out of view.
         let resting = false;
