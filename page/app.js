@@ -126,6 +126,8 @@
   function begin() {
     if (!unity || !sceneRuns) return;
     app = unity;
+    // Tablets and phones start with a lighter picture. PictureQuality lowers it further by itself where needed.
+    if (matchMedia('(any-pointer: coarse)').matches) app.SendMessage('PictureQuality', 'SetLevel', 1);
     camera('SetPointerInside', canvas.matches(':hover') ? 1 : 0); // no ring in the corner before the mouse arrives
     setTimeout(open, 300);
   }
