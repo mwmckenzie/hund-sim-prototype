@@ -2,6 +2,8 @@
 
 A small dog sim prototype: a Shiba in a half-furnished house. Show it a spot and it trots over, around the walls and through the doors. But if it's busy barking, digging or yawning, it finishes that first.
 
+**There is a full version now: [Hund](https://mwmckenzie.github.io/hund/)** ([repository](https://github.com/mwmckenzie/hund)), with a furnished house, a yard and a dog with needs. This is the prototype it grew out of.
+
 **[Meet the dog](https://mwmckenzie.github.io/hund-sim-prototype/)** (runs in your browser, about 39 MB to load)
 
 ![A low-poly Shiba in a living room with blue walls, a green floor and an orange couch](docs/hund.png)
@@ -23,9 +25,9 @@ In full screen, the wheel zooms without **Ctrl** and the arrow keys move the cam
 - It plans its path around walls and furniture with Unity's navigation.
 - The walking animation moves the dog (root motion), so its paws don't slide. It slows down for sharp turns and looks where it wants to go.
 
-## What was meant to come next
+## What came next
 
-The code has the beginnings of a dog with needs: hunger and thirst that grow over time, and things in the house to sniff, chew, eat or destroy. The clock in the corner already runs the dog's day at 60 times the normal speed.
+The dog got its needs, a furnished house and a yard in [Hund](https://github.com/mwmckenzie/hund). The clock in the corner runs the dog's day at 60 times the normal speed.
 
 ## About this repository
 

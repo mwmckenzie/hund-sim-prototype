@@ -66,7 +66,7 @@ thead th{color:#44603f;font-weight:500}
 .next{margin-top:84px;font-size:clamp(27px,3vw,38px)}
 .links a{font-size:21px;font-weight:600}
 .links p{margin-top:4px;color:#d5daf3}
-.links{margin-bottom:48px}
+.links{margin-bottom:48px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .deep h2{font-size:clamp(27px,3vw,38px)}
 .end{font-size:16px;color:#d5daf3}
 @media(max-width:860px){.head,.three,.links{grid-template-columns:minmax(0,1fr)}.three,.links{gap:26px}}
